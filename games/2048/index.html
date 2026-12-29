@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>2048 · savong123 的小站</title>
+  <link rel="stylesheet" href="./game.css">
+</head>
+<body>
+  <div class="game-wrap">
+    <header class="topbar">
+      <a class="back-link" href="../../index.html">← 返回首页</a>
+      <div class="scores">
+        <div class="score-box">分数<span id="score">0</span></div>
+        <div class="score-box">最高<span id="best">0</span></div>
+      </div>
+    </header>
+
+    <main>
+      <div class="title-row">
+        <h1>2048</h1>
+        <div class="actions">
+          <button type="button" id="undo-btn" class="btn secondary">悔一步</button>
+          <button type="button" id="new-btn" class="btn">新游戏</button>
+        </div>
+      </div>
+      <p class="hint">方向键 / WASD / 手指滑动，把相同数字合在一起，目标 2048。</p>
+
+      <div class="board-shell">
+        <div class="board" id="board" role="application" aria-label="2048 棋盘" tabindex="0"></div>
+        <div class="overlay" id="overlay" hidden>
+          <p class="overlay-title" id="overlay-title">游戏结束</p>
+          <p class="overlay-desc" id="overlay-desc">本局得分 0</p>
+          <div class="overlay-actions">
+            <button type="button" id="overlay-continue" class="btn secondary" hidden>继续挑战</button>
+            <button type="button" id="overlay-restart" class="btn">再来一局</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dpad" aria-label="方向按钮">
+        <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="向上">↑</button>
+        <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="向左">←</button>
+        <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="向下">↓</button>
+        <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="向右">→</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>

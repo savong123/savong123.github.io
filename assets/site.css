@@ -1,0 +1,264 @@
+:root {
+  --bg: #101218;
+  --bg-soft: #171a22;
+  --card: #191d27;
+  --line: #2a2f3d;
+  --text: #f2f0ea;
+  --muted: #a5a9b8;
+  --accent: #f5c542;
+  --accent-ink: #1a1503;
+  --accent-2: #5eead4;
+  --radius: 16px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 420px at 85% -10%, rgba(245, 197, 66, 0.10), transparent 60%),
+    radial-gradient(700px 380px at 0% 10%, rgba(94, 234, 212, 0.07), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+a { color: inherit; }
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.1em 0.4em;
+}
+
+.wrap {
+  width: min(1040px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  background: rgba(16, 18, 24, 0.85);
+  z-index: 10;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.2px;
+}
+
+.brand-mark { color: var(--accent); font-size: 18px; }
+.brand-sub { color: var(--muted); font-weight: 500; }
+
+.site-nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.site-nav a { text-decoration: none; }
+.site-nav a:hover { color: var(--accent); }
+
+.hero { padding: 72px 0 32px; }
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  margin: 0 0 14px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 6vw, 56px);
+  line-height: 1.15;
+  margin: 0 0 18px;
+  letter-spacing: -0.5px;
+}
+
+.hero-desc {
+  color: var(--muted);
+  max-width: 620px;
+  margin: 0 0 28px;
+  font-size: 16px;
+}
+
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  border: 1px solid var(--line);
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover { transform: translateY(-1px); }
+
+.btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn-primary:hover { background: #ffd35c; }
+
+.btn-ghost { background: var(--bg-soft); color: var(--text); }
+.btn-ghost:hover { border-color: var(--accent); }
+
+.section { padding: 36px 0; }
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.section-head h2, .howto-card h2 { margin: 0; font-size: 22px; }
+
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.chip {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.chip:hover { color: var(--text); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.card-art {
+  height: 124px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(245, 197, 66, 0.16), rgba(94, 234, 212, 0.08)), var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.mini-board {
+  display: grid;
+  grid-template-columns: repeat(2, 34px);
+  grid-template-rows: repeat(2, 34px);
+  gap: 5px;
+  padding: 7px;
+  background: #0d0f14;
+  border-radius: 10px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.mini-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 15px;
+  color: #1d1a12;
+  background: #f5d57a;
+}
+
+.mini-tile.t0 { background: #eee4da; }
+.mini-tile.t2 { background: #ede0c8; }
+.mini-tile.t8 { background: #f2b179; }
+.mini-tile.t16 { background: #f59563; }
+.mini-tile.t64 { background: #f9f586; }
+
+.card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+
+.tag { color: var(--accent-2); }
+
+.card h3 { margin: 0; font-size: 20px; }
+.card p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+
+.card-cta { color: var(--accent); font-size: 14px; font-weight: 600; margin-top: 6px; }
+
+.empty { color: var(--muted); padding: 20px 0; }
+
+.howto-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 28px;
+}
+
+.steps { margin: 18px 0 0; padding-left: 22px; }
+.steps li { margin-bottom: 14px; padding-left: 4px; }
+.steps strong { display: block; margin-bottom: 4px; }
+.steps p { margin: 0; color: var(--muted); font-size: 14px; }
+.howto-note { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+
+.site-footer { border-top: 1px solid var(--line); margin-top: 36px; padding: 22px 0; color: var(--muted); font-size: 13px; }
+.footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.footer-inner a { color: var(--muted); text-decoration: none; }
+.footer-inner a:hover { color: var(--accent); }
+
+@media (max-width: 640px) {
+  .hero { padding: 44px 0 20px; }
+  .howto-card { padding: 20px; }
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>savong123 的小站 · 小游戏与更多</title>
+  <meta name="description" content="savong123 的个人静态小站：先放一个小游戏，之后慢慢加新东西。">
+  <link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">◆</span>
+        <span>savong123<span class="brand-sub">.github.io</span></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#projects">作品</a>
+        <a href="#howto">怎么加新内容</a>
+        <a href="https://github.com/savong123/savong123.github.io" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <p class="eyebrow">PERSONAL STATIC SITE</p>
+      <h1>先放一个 2048，<br>剩下的慢慢加。</h1>
+      <p class="hero-desc">这是一个纯静态的小站，托管在 GitHub Pages 上。每个游戏、每个页面都放在自己的文件夹里，首页卡片由一个清单文件自动列出。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./games/2048/">直接开玩 2048</a>
+        <a class="btn btn-ghost" href="#howto">以后怎么加东西</a>
+      </div>
+    </section>
+
+    <section id="projects" class="wrap section">
+      <div class="section-head">
+        <h2>作品列表</h2>
+        <div class="filters" id="filters" role="group" aria-label="按分类筛选"></div>
+      </div>
+      <div class="grid" id="project-grid"></div>
+      <p class="empty" id="empty-state" hidden>这个分类下暂时没有内容。</p>
+      <noscript>
+        <p class="empty">当前浏览器未开启 JavaScript。你可以直接<a href="./games/2048/">点这里玩 2048</a>。</p>
+      </noscript>
+    </section>
+
+    <section id="howto" class="wrap section">
+      <div class="howto-card">
+        <h2>之后想加新东西？两步就够</h2>
+        <ol class="steps">
+          <li>
+            <strong>新建一个文件夹放页面</strong>
+            <p>比如新游戏放在 <code>games/贪吃蛇名/index.html</code>（建议用英文目录名，例如 <code>games/snake/index.html</code>）。每个作品自成一个文件夹，互不干扰。</p>
+          </li>
+          <li>
+            <strong>在清单里登记一行</strong>
+            <p>打开 <code>assets/projects.js</code>，在 <code>PROJECTS</code> 数组里加一条记录（标题、简介、路径、分类），首页卡片和筛选按钮会自动更新。</p>
+          </li>
+        </ol>
+        <p class="howto-note">上传到 GitHub 后，Pages 会自动重新发布，一般 1 分钟内生效。详细说明见仓库里的 <code>README.md</code>。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> savong123 · 用 HTML / CSS / JS 手写，无构建步骤</span>
+      <a href="https://github.com/savong123/savong123.github.io" target="_blank" rel="noopener">源码在 GitHub</a>
+    </div>
+  </footer>
+
+  <script src="./assets/projects.js"></script>
+  <script src="./assets/site.js"></script>
+</body>
+</html>
